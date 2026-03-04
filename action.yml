@@ -1,0 +1,49 @@
+name: 'VulnHunter Security Scan'
+description: 'Scan code for security vulnerabilities using VulnHunter'
+author: 'KingClaw'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  api-key:
+    description: 'VulnHunter API key'
+    required: true
+  path:
+    description: 'Path to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity to fail the check (critical/high/medium/low/never)'
+    required: false
+    default: 'high'
+  format:
+    description: 'Output format (table/json/sarif)'
+    required: false
+    default: 'table'
+  languages:
+    description: 'Comma-separated language filter (js,ts,py,sol or auto)'
+    required: false
+    default: 'auto'
+  max-file-size:
+    description: 'Maximum file size in bytes to scan'
+    required: false
+    default: '50000'
+
+outputs:
+  total:
+    description: 'Total vulnerabilities found'
+  critical:
+    description: 'Critical severity count'
+  high:
+    description: 'High severity count'
+  medium:
+    description: 'Medium severity count'
+  low:
+    description: 'Low severity count'
+  results-path:
+    description: 'Path to results file'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
